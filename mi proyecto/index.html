@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UFT_8">
+        <meta name="viewport" content="width=device-wigth, initial-scale=1.0">
+        <title> Battle PPT - Piedra, papel o tijera</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="particulas" id="particulas"></div>
+        <section class=" game-container">
+            <header class="header">
+                <h1 class="title"> BATTLE PPT</h1>
+            </header>
+
+            <div class="mode-selector">
+                <button class="btn-modo active" data-mode="infinito">infinito</button>
+                <button class="btn-modo " data-mode="mejor3">mejor de 3</button>
+                <button class="btn-modo " data-mode="mejor5">mejor de 5</button>
+                <button class="btn-modo " data-mode="tiempo">60 seg</button>
+            </div>
+
+            <div class="tablero">
+                <div class="player-score">
+                    <div class="score-label">JUGADOR</div>
+                    <div class="score-value" id="puntajejugador">0</div>
+                </div>
+
+                <div class="vs">VS</div>
+
+                <div class="cpu-score">
+                    <div class="score-label">cpu</div>
+                    <div class="score-value" id="puntajecpu">0</div>
+                </div>
+
+            </div>
+
+            <div class="battle-arena">
+                <div class="choice-display" id="eleccionjugador">?</div>
+                <div class="choice-display" id="elecioncpu">?</div>
+            </div>
+            <div class="mensaje-resultado" id="mensaje-resultado">
+                ¡elije tu arma!
+            </div>
+
+            <div class="controles">
+                <button class="btn-opcion " data-choice="Piedra">piedrita</button>
+                <button class="btn-opcion " data-choice="papel">papel</button>
+                <button class="btn-opcion " data-choice="tijera">tijera</button>
+            </div>
+
+            <div class="estado">
+                <div class="stat-item">
+                    <div class="stat-label">PARTIDAS</div>
+                    <div class="stat-value" id="partidastotales">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">RACHA</div>
+                    <div class="stat-value" id="racha">0</div>
+            </div>
+            <div class="stat-i0tem">
+                    <div class="stat-label">MEJOR RACHA</div>
+                    <div class="stat-value" id="mejorracha">0</div>
+            </div>
+        </div>
+        <div class="buttons-row">
+            <button class="game-bnt" id="btnreiniciar"> REINICIAR</button>
+            <button class="game-btn" id="btnestadistica"> ESTADISTICAS</button>
+        </div>
+    </section>
+    <script src="script.js"></script>
+    </body>
+
+</html>

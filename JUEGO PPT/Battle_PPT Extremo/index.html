@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️ Battle PPT - Piedra, Papel o Tijera</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particulas" id="particulas"></div>
+
+    <!-- Contenedor principal del juego -->
+    <div class="game-container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">⚔️ BATTLE PPT ⚔️</h1>
+            <p class="subtitle">Piedra, Papel o Tijera EXTREMO</p>
+        </div>
+
+        <!-- Selector de modo de juego -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="infinite">
+                ♾️ INFINITO
+            </button>
+            <button class="mode-btn" data-mode="best3">
+                MEJOR DE 3
+            </button>
+            <button class="mode-btn" data-mode="best5">
+                MEJOR DE 5
+            </button>
+            <button class="mode-btn" data-mode="best10">
+                MEJOR DE 10
+            </button>
+        </div>
+
+        <!-- Marcador -->
+        <div class="scoreboard">
+            <div class="player-score">
+                <div class="score-label">🎮 JUGADOR</div>
+                <div class="score-value" id="playerScore">0</div>
+                <div class="score-percentage" id="playerPercentage">0%</div>
+            </div>
+            <div class="vs">
+                <span class="vs-text">VS</span>
+                <div class="round-counter" id="roundCounter">Ronda 1</div>
+            </div>
+            <div class="cpu-score">
+                <div class="score-label">🤖 CPU</div>
+                <div class="score-value" id="cpuScore">0</div>
+                <div class="score-percentage" id="cpuPercentage">0%</div>
+            </div>
+        </div>
+
+        <!-- Arena de batalla -->
+        <div class="battle-arena">
+            <div class="choice-container">
+                <div class="player-label">TÚ</div>
+                <div class="choice-display" id="playerChoice">❓</div>
+            </div>
+
+            <div class="vs-symbol">⚔️</div>
+
+            <div class="choice-container">
+                <div class="cpu-label">CPU</div>
+                <div class="choice-display" id="cpuChoice">❓</div>
+            </div>
+        </div>
+
+        <!-- Mensaje de resultado -->
+        <div class="result-message" id="resultMessage">
+            ¡Elige tu arma para comenzar!
+        </div>
+
+        <!-- Controles principales -->
+        <div class="controls">
+            <button class="choice-btn" data-choice="rock" title="Piedra">
+                <span class="emoji">🗿​</span>
+                <span class="label">PIEDRA</span>
+            </button>
+            <button class="choice-btn" data-choice="paper" title="Papel">
+                <span class="emoji">📄</span>
+                <span class="label">PAPEL</span>
+            </button>
+            <button class="choice-btn" data-choice="scissors" title="Tijera">
+                <span class="emoji">✂️</span>
+                <span class="label">TIJERA</span>
+            </button>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-label">PARTIDAS</div>
+                <div class="stat-value" id="totalGames">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-label">RACHA</div>
+                <div class="stat-value" id="streak">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-label">MEJOR RACHA</div>
+                <div class="stat-value" id="bestStreak">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">💎</div>
+                <div class="stat-label">VICTORIAS</div>
+                <div class="stat-value" id="totalWins">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">💀</div>
+                <div class="stat-label">DERROTAS</div>
+                <div class="stat-value" id="totalLoses">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🤝🏻​</div>
+                <div class="stat-label">EMPATES</div>
+                <div class="stat-value" id="totalDraws">0</div>
+            </div>
+        </div>
+
+        <!-- Historial de jugadas -->
+        <div class="history-section">
+            <div class="history-header">
+                <h3>📜 HISTORIAL DE BATALLA</h3>
+                <button class="clear-history-btn" id="clearHistoryBtn">🗑️ Limpiar</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-history">No hay batallas todavía...</div>
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="buttons-row">
+            <button class="game-btn" id="resetBtn">
+                🔄 REINICIAR
+            </button>
+            <button class="game-btn" id="statsBtn">
+                📊 ESTADÍSTICAS
+            </button>
+            <button class="game-btn" id="soundBtn">
+                🔊 SONIDO: ON
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de estadísticas -->
+    <div class="modal" id="statsModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>📊 ESTADÍSTICAS COMPLETAS</h2>
+            <div class="modal-stats" id="modalStats">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de fin de juego -->
+    <div class="modal" id="gameOverModal">
+        <div class="modal-content game-over-content">
+            <h2 id="gameOverTitle">🏆 ¡FIN DEL JUEGO!</h2>
+            <div id="gameOverMessage"></div>
+            <button class="game-btn" id="playAgainBtn">🎮 JUGAR DE NUEVO</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/particulas.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="audio/sounds.js"></script>
+</body>
+
+</html>
